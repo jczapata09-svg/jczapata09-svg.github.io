@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo Flexbox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column; 
+      height: 100vh;
+    }
+
+    header, main, footer {
+      padding: 30px;
+      color: white;
+      text-align: center;
+    }
+
+    header { background: #3b82f6; }
+    main   { 
+      background: #10b981; 
+      flex: 1; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    footer { background: #f59e0b; }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #000000;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #f30000;
+    }
+
+    /* 📸 Contenedor de imágenes y texto */
+    .contenido {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .contenido img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .contenido img:hover {
+      transform: scale(1.05);
+    }
+
+    .texto {
+      background: rgba(0,0,0,0.2);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .contenido {
+        flex-direction: column;
+      }
+      .contenido img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Encabezado (Bienvenido)</header>
+    
+    <main>
+      <p>Has hecho <span id="contador">0</span> clics</p>
+      <button onclick="contar()">Haz clic aquí</button>
+
+      <div class="contenido">
+        <img src="img.jpg" alt="Imagen 1">
+        <img src="img/.jpg" alt="Imagen 2">
+        <div class="texto">
+          <p> Aca puede ver dos imagenes de cervezas.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>Pie de página</footer>
+  </div>
+
+  <script>
+    let clicks = 0;
+    function contar() {
+      clicks++;
+      document.getElementById("contador").textContent = clicks;
+    }
+  </script>
+</body>
+</html>
